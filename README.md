@@ -1,40 +1,36 @@
 # Forma
 
-A cross-platform learning loom. Enter one topic, choose up to three lenses, and get a composite study surface: frames, lens prompts, spaced-repetition cards, prerequisites, and a five-step path.
+A topic goes in; frames, recall cards and a five-step path come out — composed locally, with no search and no network.
 
-The engine is deterministic and offline. It generates questions and scaffolds, not answers or fetched content. Nothing leaves the device; the library lasts for the session.
+**Reviewed 2026-11-27** · one-day build · 9 commits
 
-**Last reviewed: 2026-11-27**
+- **What it is** — An Expo study surface that turns one topic into lenses, frames, graded cards, prerequisites and a path
+- **Focus** — Kill the search-and-wander loop: hand the learner a usable board the moment they type a topic
+- **Learning outcome** — Name a topic's boundary, mechanism and invariant, then recall it on a spaced interval
+- **Innovation** — Deterministic offline decomposition instead of a model call: prompts are reproducible and the app never invents an answer
+- **Build** — 2026-11-27, one-day build, 9 commits
 
-## Screenshots
+## Screenshots / evidence
 
-Captured 2026-11-27 from the running web surface at `localhost:8082` (1000 × 1688 px). Light theme is the base; no filters or mock data were used in these captures.
+Captured 2026-11-27 from the running web surface at `localhost:8082` (1000 × 1688 px), with a real typed topic and no mock data.
 
 ### Compose
 
-Topic input, lens selection (3 / 3), depth selection, and the single Compose action.
+Topic, three selected lenses, deep depth, one action.
 
 ![Forma compose surface](docs/screenshots/home.png)
 
-### Recall card — front
+### Card front
 
-One card at a time, with a counter and a single Reveal action. The map of frames is already visible below.
+One prompt at a time, counter and a single Reveal control; the frame map sits below.
 
 ![Forma recall card front](docs/screenshots/study-card.png)
 
-### Recall card — back
+### Card back
 
-The scaffold, its lens, and the three grading actions. Intervals are ten minutes, one day, and three days.
+Scaffold, lens tag and the three grading choices. Intervals: ten minutes, one day, three days.
 
 ![Forma recall card back with grading](docs/screenshots/study-answer.png)
-
-## What you get
-
-- **Frames** — boundary, mechanism, and invariant prompts for the topic
-- **Lenses** — first principles, Feynman, analogy, prerequisites, failure modes, Bloom ladder
-- **Recall** — 2, 3, or 4 cards per lens by depth, graded Again / Good / Easy
-- **Prerequisites** — the vocabulary, simpler case, and assumption the topic rests on
-- **Path** — five steps from shape to return, shown on every study screen
 
 ## Run
 
@@ -48,17 +44,10 @@ The scaffold, its lens, and the three grading actions. Intervals are ten minutes
 | `npx @expo/agent-cli lint` | ESLint gate |
 | `bun src/lib/compose.test.ts` | Engine checks |
 
-## Layout
+## Details
 
-- `src/app/` — Expo Router screens only
-- `src/components/` — shared UI primitives
-- `src/lib/compose.ts` — deterministic decomposition and SM-2 lite scheduling
-- `src/lib/store.ts` — session-scoped study library
-- `src/theme.ts` — the single visual token source
-- `docs/screenshots/` — captures used in this README
-
-## Design
-
-Paper-and-ink Scandinavian base: warm off-white, near-black ink, one sage accent, hairline rules, serif display, four-point spacing. Constraints are part of the product: six lenses, three selected, fixed card counts per depth, five steps, three recent studies.
-
-Verified 2026-11-27: Lighthouse accessibility 100 and best practices 100; measured text contrast 15.08:1 (ink on paper) and 4.75:1 (muted on paper); interactive borders 3.14:1; 44 px minimum touch targets; typecheck 0 errors; lint clean; 15/15 engine checks; web export succeeded.
+- `src/lib/compose.ts` — six lenses, 2/3/4 cards per lens by depth, SM-2 lite grading
+- `src/lib/store.ts` — session-scoped library; nothing is persisted past the session
+- `src/components/ui.tsx` — shared Pressable primitives with focus, hover and 44 px targets
+- Paper-and-ink palette: warm off-white, near-black ink, one sage accent, hairline rules, serif display
+- Verified 2026-11-27: Lighthouse accessibility 100, best practices 100; ink/paper contrast 15.08:1; typecheck 0 errors; lint clean; 15/15 engine checks; web export succeeded

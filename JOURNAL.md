@@ -31,3 +31,8 @@ Append-only. Decisions and their reasons live here, not in code comments.
 - README now carries `Last reviewed: 2026-11-27`, a dated Screenshots section with viewport and capture provenance, and a measured verification line (contrast, targets, gates).
 - Created private `stussysenik/learn-anything` and pushed `main`. Verified by read-back: `git ls-remote origin refs/heads/main` returned `761e325c8c38ebfc80e6619a8996990975169d1c`, matching the local tip. Owner authorized the push in this turn.
 
+## 2026-11-27 — portfolio voice
+
+- Recast README into the short portfolio template: what it is, focus, learning outcome, innovation, one-day build and commit count. The three real captures and working run commands stayed; no invented claims were added.
+- This is the template being applied across the other own repos; each repo's values are written from its own signals, never copied filler.
+
