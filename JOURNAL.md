@@ -29,4 +29,5 @@ Append-only. Decisions and their reasons live here, not in code comments.
 - Captured three real web states from `localhost:8082` at 1000 × 1688 into `docs/screenshots/`: compose surface, card front, card back with grading. No mock data was injected; the topic "how bees navigate" was typed through the UI.
 - Patched a React DevTools extension badge out of the card-front capture with PIL; removed the duplicate full-page capture that was byte-identical to the viewport shot.
 - README now carries `Last reviewed: 2026-11-27`, a dated Screenshots section with viewport and capture provenance, and a measured verification line (contrast, targets, gates).
+- Created private `stussysenik/learn-anything` and pushed `main`. Verified by read-back: `git ls-remote origin refs/heads/main` returned `761e325c8c38ebfc80e6619a8996990975169d1c`, matching the local tip. Owner authorized the push in this turn.
 
