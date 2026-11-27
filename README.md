@@ -1,24 +1,29 @@
-# Expo Router Example
+# Forma
 
-Use [`expo-router`](https://docs.expo.dev/router/introduction/) to build native navigation using files in the `app/` directory.
+A cross-platform learning loom. Enter one topic, choose up to three lenses, and get a composite study surface: frames, lens prompts, spaced-repetition cards, prerequisites and a five-step path.
 
-## Launch your own
+The engine is deterministic and offline. It generates questions and scaffolds, not answers or fetched content. Nothing leaves the device; the library lasts for the session.
 
-[![Launch with Expo](https://github.com/expo/examples/blob/master/.gh-assets/launch.svg?raw=true)](https://launch.expo.dev/?github=https://github.com/expo/examples/tree/master/with-router)
+## Run
 
-## 🚀 How to use
+| Command | Surface |
+|---|---|
+| `npx @expo/agent-cli start` | Dev server (Expo Go, web) |
+| `npx @expo/agent-cli dev --web` | Web app |
+| `npx @expo/agent-cli dev --ios` | iOS |
+| `npx @expo/agent-cli dev --android` | Android |
+| `npx @expo/agent-cli typecheck` | TypeScript gate |
+| `npx @expo/agent-cli lint` | ESLint gate |
+| `bun src/lib/compose.test.ts` | Engine checks |
 
-```sh
-npx create-expo-app -e with-router
-```
+## Layout
 
-## Deploy
+- `src/app/` — Expo Router screens only
+- `src/components/` — shared UI primitives
+- `src/lib/compose.ts` — deterministic decomposition and SM-2 lite scheduling
+- `src/lib/store.ts` — session-scoped study library
+- `src/theme.ts` — the single visual token source
 
-Deploy on all platforms with Expo Application Services (EAS).
+## Design
 
-- Deploy the website: `npx eas-cli deploy` — [Learn more](https://docs.expo.dev/eas/hosting/get-started/)
-- Deploy on iOS and Android using: `npx eas-cli build` — [Learn more](https://expo.dev/eas)
-
-## 📝 Notes
-
-- [Expo Router: Docs](https://docs.expo.dev/router/introduction/)
+Paper-and-ink Scandinavian base: warm off-white, near-black ink, one sage accent, hairline rules, serif display, four-point spacing. Constraints are part of the product: six lenses, three selected, fixed card counts per depth, five steps, three recent studies.

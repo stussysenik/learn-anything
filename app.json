@@ -1,10 +1,12 @@
 {
   "expo": {
-    "scheme": "acme",
-    "plugins": [
-      "expo-router"
-    ],
-    "name": "learn-anything",
-    "slug": "learn-anything"
+    "name": "Forma",
+    "slug": "learn-anything",
+    "scheme": "forma",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "web": {
+      "bundler": "metro"
+    }
   }
 }
