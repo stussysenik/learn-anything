@@ -7,6 +7,7 @@ export const palette = {
   ink: "#1E1D1A",
   muted: "#6F6B61",
   line: "#D9D3C6",
+  control: "#8F887B",
   accent: "#2F5D50",
   accentTint: "#E5EBE6",
   onAccent: "#FBFAF7",
@@ -56,5 +57,7 @@ export const type = {
   },
   count: { fontSize: 12, lineHeight: 16, fontVariant: ["tabular-nums"], color: palette.muted },
 } as const satisfies Record<string, TextStyle>;
+
+export const focusRing = `0 0 0 2px ${palette.accent}`;
 
 export const layout = { maxWidth: 680 } as const;

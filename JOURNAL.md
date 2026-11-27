@@ -11,3 +11,16 @@ Append-only. Decisions and their reasons live here, not in code comments.
 - Kept the library session-scoped and labelled it as such; no persistence claim without a store.
 - Added `react-native-reanimated` at the SDK-compatible version to resolve an npm peer conflict from expo-router's optional peer, then added TypeScript and ESLint gates.
 - Engine checks: 15/15 pass. Typecheck and lint pass after the UI slice.
+
+## 2026-11-27 — quality pass
+
+- Audit evidence: Lighthouse accessibility 100, best practices 100, SEO 82 → 91 after adding meta description via `expo-router/head`; remaining SEO/agentic failures are dev-server static-file artifacts (robots.txt, llms.txt, ard.json), not surface defects.
+- Measured palette contrast: ink/paper 15.08:1, muted/paper 4.75:1, accent/accentTint 6.19:1 — all pass WCAG AA. Decorative `line` was 1.33:1, so interactive boundaries moved to a new `control` token at 3.14:1 (WCAG 1.4.11).
+- Measured every web control after the fix: 44px chips and segmented options, 52px primary action, 73px input. Apple HIG 44pt minimum and Vercel touch-target rule now hold.
+- Added visible focus rings and hover states to all Pressable primitives via `useInteraction()` in `src/components/ui.tsx`; native keeps its pressed feedback. Browser default outline still draws on keyboard focus alongside the sage ring — visible, palette-mixed, accepted for this pass.
+- Heading hierarchy is now h1 (nav) → h2 (screen title) → h3 (card / completion), verified in the accessibility tree. Completion message carries `aria-live="polite"`.
+- Replaced straight quotes with curly quotes across generated copy; placeholder ends with an ellipsis; input has `autoComplete="off"`, `nativeID` and a label.
+- Corrected two false claims: the home subhead now says "up to three lenses, up to twelve", and completion/sequence copy says the interval holds for this session, not overnight. Persistence is deliberately out of scope; the library is session-scoped and says so.
+- Wrote `.impeccable.md` Design Context from the owner's brief: calm, exact, unhurried; constraint as the product; the engine generates questions, never answers.
+- Re-verified: typecheck 0 errors, lint clean, 15/15 engine checks, browser console clean, full 6-card review reaches "Round complete" with `live="polite"`.
+

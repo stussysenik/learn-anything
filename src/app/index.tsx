@@ -1,7 +1,17 @@
 import { useCallback, useState } from "react";
-import { TextInput, View, Pressable } from "react-native";
+import { Keyboard, TextInput, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
-import { ActionButton, Choice, Page, Rule, SectionLabel, Segmented, StepRow, ThemedText } from "@/components/ui";
+import {
+  ActionButton,
+  Choice,
+  Page,
+  RowButton,
+  Rule,
+  SectionLabel,
+  Segmented,
+  StepRow,
+  ThemedText,
+} from "@/components/ui";
 import {
   DEPTHS,
   LENSES,
@@ -10,6 +20,7 @@ import {
   type Depth,
   type LensId,
 } from "@/lib/compose";
+import { releaseFocus } from "@/lib/release-focus";
 import { recentStudies, saveStudy } from "@/lib/store";
 import { palette, spacing, type } from "@/theme";
 
@@ -39,6 +50,8 @@ export default function Home() {
 
   const makeStudy = () => {
     if (!ready) return;
+    Keyboard.dismiss();
+    releaseFocus();
     const study = compose(topic, lenses, depth);
     saveStudy(study);
     router.push(`/study/${study.id}`);
@@ -57,9 +70,9 @@ export default function Home() {
       </View>
 
       <View style={{ gap: spacing.sm }}>
-        <ThemedText variant="display">A shape for any topic</ThemedText>
+        <ThemedText variant="display" header level={2}>A shape for any topic</ThemedText>
         <ThemedText variant="subhead">
-          One topic, three lenses, twelve recall cards. No searching, no wandering.
+          One topic, up to three lenses, up to twelve recall cards. No searching, no wandering.
         </ThemedText>
       </View>
 
@@ -67,9 +80,12 @@ export default function Home() {
         <SectionLabel title="Topic" value={`${topic.trim().length} characters`} />
         <TextInput
           testID="topic-input"
+          nativeID="topic-input"
+          accessibilityLabel="Topic"
+          autoComplete="off"
           value={topic}
           onChangeText={setTopic}
-          placeholder="e.g. how neural networks learn"
+          placeholder="e.g. how neural networks learn…"
           placeholderTextColor={palette.muted}
           multiline
           maxLength={160}
@@ -79,7 +95,7 @@ export default function Home() {
               minHeight: 72,
               paddingVertical: spacing.sm,
               borderBottomWidth: 1,
-              borderBottomColor: palette.line,
+              borderBottomColor: palette.control,
             },
           ]}
         />
@@ -113,15 +129,13 @@ export default function Home() {
         ) : (
           <View style={{ gap: spacing.xs }}>
             {recent.map((study) => (
-              <Pressable
+              <RowButton
                 key={study.id}
-                accessibilityRole="button"
-                accessibilityLabel={study.topic}
-                onPress={() => router.push(`/study/${study.id}`)}
-                style={({ pressed }) => ({
-                  paddingVertical: spacing.sm,
-                  opacity: pressed ? 0.55 : 1,
-                })}
+                label={study.topic}
+                onPress={() => {
+                  releaseFocus();
+                  router.push(`/study/${study.id}`);
+                }}
               >
                 <View style={{ flexDirection: "row", justifyContent: "space-between", gap: spacing.md }}>
                   <ThemedText variant="body" numberOfLines={1} style={{ flex: 1 }}>
@@ -132,7 +146,7 @@ export default function Home() {
                   </ThemedText>
                 </View>
                 <Rule style={{ marginTop: spacing.sm }} />
-              </Pressable>
+              </RowButton>
             ))}
           </View>
         )}

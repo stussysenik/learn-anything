@@ -48,7 +48,7 @@ export default function Study() {
     <Page>
       <View style={{ gap: spacing.sm }}>
         <ThemedText variant="caption">Shape</ThemedText>
-        <ThemedText variant="display">{study.topic}</ThemedText>
+        <ThemedText variant="display" header level={2}>{study.topic}</ThemedText>
         <ThemedText variant="subhead" selectable>
           {study.summary}
         </ThemedText>
@@ -59,9 +59,11 @@ export default function Study() {
         <SectionLabel title="Recall" value={done ? "complete" : `${index + 1} / ${total}`} />
         {done ? (
           <View style={{ gap: spacing.md }}>
-            <ThemedText variant="title">Round complete</ThemedText>
+            <ThemedText variant="title" header level={3} accessibilityLiveRegion="polite">
+              Round complete
+            </ThemedText>
             <ThemedText variant="subhead">
-              Cards hold their next interval. Return when they are due.
+              Cards hold their next interval for this session.
             </ThemedText>
             <ActionButton
               label="Restart"
@@ -77,7 +79,7 @@ export default function Study() {
             <Pressable
               testID="flashcard"
               accessibilityRole="button"
-              accessibilityLabel={card.front}
+              accessibilityLabel={revealed ? `${card.front} ${card.back}` : card.front}
               onPress={() => setRevealed((current) => !current)}
               style={({ pressed }) => ({
                 minHeight: 150,
@@ -91,7 +93,7 @@ export default function Study() {
                 gap: spacing.md,
               })}
             >
-              <ThemedText variant="title" selectable>
+              <ThemedText variant="title" header level={3} selectable>
                 {card.front}
               </ThemedText>
               {revealed ? (
