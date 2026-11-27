@@ -24,3 +24,9 @@ Append-only. Decisions and their reasons live here, not in code comments.
 - Wrote `.impeccable.md` Design Context from the owner's brief: calm, exact, unhurried; constraint as the product; the engine generates questions, never answers.
 - Re-verified: typecheck 0 errors, lint clean, 15/15 engine checks, browser console clean, full 6-card review reaches "Round complete" with `live="polite"`.
 
+## 2026-11-27 — README screenshots
+
+- Captured three real web states from `localhost:8082` at 1000 × 1688 into `docs/screenshots/`: compose surface, card front, card back with grading. No mock data was injected; the topic "how bees navigate" was typed through the UI.
+- Patched a React DevTools extension badge out of the card-front capture with PIL; removed the duplicate full-page capture that was byte-identical to the viewport shot.
+- README now carries `Last reviewed: 2026-11-27`, a dated Screenshots section with viewport and capture provenance, and a measured verification line (contrast, targets, gates).
+
